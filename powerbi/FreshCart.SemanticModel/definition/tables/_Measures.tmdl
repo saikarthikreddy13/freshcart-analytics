@@ -1,0 +1,212 @@
+table _Measures
+	lineageTag: 7f87863f-ae8b-50e2-8449-3b37fbc2a27f
+
+	measure 'Total Customers' = COUNTROWS ( dim_customers )
+		formatString: #,0
+		displayFolder: 1. Core KPIs
+		lineageTag: 985ab92b-bb19-5c02-9313-4e9f6a298225
+
+	measure 'Total Orders' = SUM ( fact_segment_slot[orders] )
+		formatString: #,0
+		displayFolder: 1. Core KPIs
+		lineageTag: 51c579f8-f653-5ece-b4d8-746f36af43e5
+
+	measure 'Total Items' = SUM ( fact_segment_slot[items] )
+		formatString: #,0
+		displayFolder: 1. Core KPIs
+		lineageTag: b2e0b2e1-93ba-5e66-97da-2e5630a8fbc7
+
+	measure 'Avg Basket Size' = DIVIDE ( [Total Items], [Total Orders] )
+		formatString: 0.00
+		displayFolder: 1. Core KPIs
+		lineageTag: 821b69fb-c20f-5398-8ebe-5a6998c76de6
+
+	measure 'Reorder Rate' = DIVIDE ( SUM ( fact_segment_slot[reordered_items] ), [Total Items] )
+		formatString: 0.0%
+		displayFolder: 1. Core KPIs
+		lineageTag: 7ad2985c-a576-565b-9f93-52d5ab34c378
+
+	measure 'Avg Days Between Orders' =
+			-- 30 means '30 or more' in the source, so this is a lower bound
+			DIVIDE ( SUM ( fact_segment_slot[gap_days_sum] ), SUM ( fact_segment_slot[gap_count] ) )
+		formatString: 0.0
+		displayFolder: 1. Core KPIs
+		lineageTag: 17c0cc9c-9c19-5360-9f32-2f551337ee9a
+
+	measure 'Share of Gaps at 30+' = DIVIDE ( SUM ( fact_segment_slot[capped_gaps] ), SUM ( fact_segment_slot[gap_count] ) )
+		formatString: 0.0%
+		displayFolder: 1. Core KPIs
+		lineageTag: 192bc834-5b40-5383-939e-a4a3daddd099
+
+	measure 'Orders in Peak Slots' = CALCULATE ( [Total Orders], dim_day_hour[is_peak] = 1 )
+		formatString: #,0
+		displayFolder: 2. Timing
+		lineageTag: 72e49636-698c-5dd7-a4a5-94b410e7f738
+
+	measure '% Orders in Peak Slots' = DIVIDE ( [Orders in Peak Slots], [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Timing
+		lineageTag: 55cf78a3-21ca-5438-a72a-85af896167a3
+
+	measure 'Weekend Order Share' =
+			-- Weekend = Day 0 and Day 1 (assumption: the two busiest days)
+			DIVIDE ( CALCULATE ( [Total Orders], dim_day_hour[is_weekend] = 1 ), [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Timing
+		lineageTag: 775ff46f-c202-582f-8ef3-b3376c98f244
+
+	measure 'Orders per Customer' = DIVIDE ( [Total Orders], [Total Customers] )
+		formatString: 0.0
+		displayFolder: 3. Segments
+		lineageTag: 1af260ca-6fa8-5f25-b989-50c4185ece5f
+
+	measure 'Segment Share of Customers' = DIVIDE ( [Total Customers], CALCULATE ( [Total Customers], ALL ( dim_segment ) ) )
+		formatString: 0.0%
+		displayFolder: 3. Segments
+		lineageTag: 0bb4cc45-6e2e-511e-9968-93b72944c1d0
+
+	measure 'Segment Share of Orders' = DIVIDE ( [Total Orders], CALCULATE ( [Total Orders], ALL ( dim_segment ) ) )
+		formatString: 0.0%
+		displayFolder: 3. Segments
+		lineageTag: ab3c8705-99fd-568a-ba9d-0425867546d2
+
+	measure 'Product Items' = SUM ( fact_product_segment[items] )
+		formatString: #,0
+		displayFolder: 4. Products
+		lineageTag: 3bbf83b2-1d79-5f76-806d-a30af238b006
+
+	measure 'Product Reorder Rate' = DIVIDE ( SUM ( fact_product_segment[reordered_items] ), [Product Items] )
+		formatString: 0.0%
+		displayFolder: 4. Products
+		lineageTag: 2faf401d-37bf-506a-ba92-ad0374dc603e
+
+	measure 'Product Share of Items' = DIVIDE ( [Product Items], CALCULATE ( [Product Items], ALL ( dim_products ) ) )
+		formatString: 0.0%
+		displayFolder: 4. Products
+		lineageTag: cdc495f3-4685-59fc-a847-0c9de6e59616
+
+	measure 'Habit Items' =
+			-- Blank for non-habit products, so a table using it lists habit products only
+			CALCULATE ( [Product Items], dim_products[is_habit_product] = 1 )
+		formatString: #,0
+		displayFolder: 4. Products
+		lineageTag: ef16d2ef-382a-5002-bfea-07fd4d195296
+
+	measure 'Habit Product Count' = CALCULATE ( COUNTROWS ( dim_products ), dim_products[is_habit_product] = 1 )
+		formatString: #,0
+		displayFolder: 4. Products
+		lineageTag: 96392c11-8247-5ec4-8864-e0b61866c2a0
+
+	measure 'Habit Share of Products' = DIVIDE ( [Habit Product Count], CALCULATE ( COUNTROWS ( dim_products ), dim_products[is_missing_category] = 0 ) )
+		formatString: 0.0%
+		displayFolder: 4. Products
+		lineageTag: 1b51bcad-d533-5269-9110-7fe55ff4dacd
+
+	measure 'Habit Share of Items' = CALCULATE ( [Product Share of Items], dim_products[is_habit_product] = 1 )
+		formatString: 0.0%
+		displayFolder: 4. Products
+		lineageTag: 2831d4c0-713c-5f0a-8e19-0f79f1c7e523
+
+	measure 'Complement Lift' = CALCULATE ( MAX ( product_pairs[lift] ), product_pairs[pair_type] = "Cross-department complement" )
+		formatString: 0.0
+		displayFolder: 5. Market Basket
+		lineageTag: d1452d43-4801-5699-ba83-ad709938cc53
+
+	measure 'Complement Orders Together' = CALCULATE ( SUM ( product_pairs[orders_together] ), product_pairs[pair_type] = "Cross-department complement" )
+		formatString: #,0
+		displayFolder: 5. Market Basket
+		lineageTag: e1759872-50e8-59ad-8f1f-51daea0b0dfb
+
+	measure 'Variety Lift' = CALCULATE ( MAX ( product_pairs[lift] ), product_pairs[pair_type] = "Same-department variety" )
+		formatString: 0.0
+		displayFolder: 5. Market Basket
+		lineageTag: 30381a41-4d69-57d7-846f-8c93a5d8052c
+
+	measure 'Title Executive' =
+			VAR loyalCust = CALCULATE ( [Segment Share of Customers], dim_segment[segment] IN { "Champions", "Loyal Regulars" } )
+			VAR loyalOrd = CALCULATE ( [Segment Share of Orders], dim_segment[segment] IN { "Champions", "Loyal Regulars" } )
+			RETURN
+			    "Our most loyal " & FORMAT ( loyalCust, "0%" ) & " of customers place " & FORMAT ( loyalOrd, "0%" )
+			        & " of orders: grow by turning orders 2-5 into habits, winning back slowing customers and filling small baskets with proven pairs"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: 3126a69c-651a-5742-88b2-8eb6d2eb8c49
+
+	measure 'Title Segments' =
+			VAR c = CALCULATE ( [Segment Share of Customers], dim_segment[segment] = "Champions" )
+			VAR o = CALCULATE ( [Segment Share of Orders], dim_segment[segment] = "Champions" )
+			RETURN "Champions are " & FORMAT ( c, "0%" ) & " of customers but place " & FORMAT ( o, "0%" ) & " of orders"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: ff98a86e-d520-5d30-9215-949cc6bb3da1
+
+	measure 'Title Segment Gap' =
+			VAR segs = { "Occasional", "At-Risk / Infrequent" }
+			VAR c = CALCULATE ( [Segment Share of Customers], dim_segment[segment] IN segs )
+			VAR o = CALCULATE ( [Segment Share of Orders], dim_segment[segment] IN segs )
+			RETURN "Occasional and At-Risk customers are " & FORMAT ( c, "0%" ) & " of customers but only " & FORMAT ( o, "0%" ) & " of orders"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: ba8b83c3-b0be-58f4-a8ef-87914e8f6681
+
+	measure 'Title Timing' =
+			VAR n = CALCULATE ( COUNTROWS ( dim_day_hour ), dim_day_hour[is_peak] = 1 )
+			VAR days = CONCATENATEX ( CALCULATETABLE ( VALUES ( dim_day_hour[day_label] ), dim_day_hour[is_peak] = 1 ), dim_day_hour[day_label], " & ", dim_day_hour[day_label], ASC )
+			VAR hFrom = CALCULATE ( MIN ( dim_day_hour[order_hour_of_day] ), dim_day_hour[is_peak] = 1 )
+			VAR hTo = CALCULATE ( MAX ( dim_day_hour[order_hour_of_day] ), dim_day_hour[is_peak] = 1 ) + 1
+			RETURN
+			    FORMAT ( n, "0" ) & " peak slots (10% of the week) carry " & FORMAT ( [% Orders in Peak Slots], "0%" )
+			        & " of orders, all on " & days & " between " & FORMAT ( hFrom, "00" ) & ":00 and " & FORMAT ( hTo, "00" ) & ":00"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: c8d18f9c-6b1d-52d9-814b-b0de7647d0e7
+
+	measure 'Title Departments' =
+			VAR topDept = TOPN ( 1, VALUES ( dim_products[department_label] ), [Product Items], DESC )
+			VAR deptName = MAXX ( topDept, dim_products[department_label] )
+			RETURN deptName & " alone is " & FORMAT ( CALCULATE ( [Product Share of Items], topDept ), "0%" ) & " of all items"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: 065bc8d7-390c-59f3-84f7-bad6f2aaa999
+
+	measure 'Title Reorder' =
+			VAR depts = FILTER ( VALUES ( dim_products[department_label] ), dim_products[department_label] <> "Unknown" )
+			VAR best = TOPN ( 1, depts, [Product Reorder Rate], DESC )
+			VAR worst = TOPN ( 1, depts, [Product Reorder Rate], ASC )
+			RETURN
+			    MAXX ( best, dim_products[department_label] ) & " items are reordered " & FORMAT ( CALCULATE ( [Product Reorder Rate], best ), "0%" )
+			        & " of the time, " & MAXX ( worst, dim_products[department_label] ) & " only " & FORMAT ( CALCULATE ( [Product Reorder Rate], worst ), "0%" )
+		displayFolder: 9. Dynamic Titles
+		lineageTag: a2722a7e-41bb-5fa3-a544-d219ee014d81
+
+	measure 'Title Habit' =
+			FORMAT ( [Habit Product Count], "#,0" ) & " habit products (" & FORMAT ( [Habit Share of Products], "0%" )
+			    & " of the range) carry " & FORMAT ( [Habit Share of Items], "0%" ) & " of all items"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: c2c4a932-c7d9-5935-9000-6279d5cceb99
+
+	measure 'Title Pairs' =
+			VAR topPair = TOPN ( 1, FILTER ( product_pairs, product_pairs[pair_type] = "Cross-department complement" ), product_pairs[lift], DESC )
+			RETURN
+			    MAXX ( topPair, product_pairs[product_a] ) & " + " & MAXX ( topPair, product_pairs[product_b] )
+			        & " are bought together " & FORMAT ( MAXX ( topPair, product_pairs[lift] ), "0" ) & "x more often than chance"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: ec141ee6-5cdf-5789-9293-87843d203c81
+
+	measure 'Title Recommendations' = FORMAT ( COUNTROWS ( recommendations ), "0" ) & " data-backed moves, ranked: build habits first, then win back, staff the peaks, bundle and protect"
+		displayFolder: 9. Dynamic Titles
+		lineageTag: d0cf885e-6e64-598a-a779-44860a24c6c0
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: c55ee942-bb13-5fc3-9384-910a7b35aa00
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

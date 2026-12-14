@@ -1,0 +1,6 @@
+best_seller,most_likely_add_on,orders_together,confidence,lift
+Banana,Organic Strawberries,58330,0.119,1.44
+Bag of Organic Bananas,Organic Hass Avocado,64761,0.164,2.48
+Organic Strawberries,Bag of Organic Bananas,64702,0.235,1.99
+Organic Baby Spinach,Banana,53395,0.212,1.44
+Organic Hass Avocado,Bag of Organic Bananas,64761,0.293,2.48

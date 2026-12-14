@@ -1,0 +1,168 @@
+table dim_products
+	lineageTag: 21873cc3-ad93-5047-97a3-ef82d28c6fea
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 0b0ee8c5-fe2e-5e8e-ab22-3c92b07360c5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: be1f5478-247a-52b6-a77a-d38f00d6af0a
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column aisle_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 80275425-0e02-57fa-825a-d1bbfc2dade7
+		summarizeBy: none
+		sourceColumn: aisle_id
+
+		annotation SummarizationSetBy = User
+
+	column aisle_label
+		dataType: string
+		lineageTag: b237fd1b-0796-531a-8d7e-e27402fa39cf
+		summarizeBy: none
+		sourceColumn: aisle_label
+
+		annotation SummarizationSetBy = User
+
+	column department_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9deb3fac-3a5d-574c-ad47-1b2a94fcf5bf
+		summarizeBy: none
+		sourceColumn: department_id
+
+		annotation SummarizationSetBy = User
+
+	column department_label
+		dataType: string
+		lineageTag: 4eff6abf-4812-5433-9195-8827f0464623
+		summarizeBy: none
+		sourceColumn: department_label
+
+		annotation SummarizationSetBy = User
+
+	column is_missing_category
+		dataType: int64
+		formatString: 0
+		lineageTag: 331cdcd6-e9de-50b3-abf8-b9443d939c5c
+		summarizeBy: none
+		sourceColumn: is_missing_category
+
+		annotation SummarizationSetBy = User
+
+	column times_ordered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4c173741-0cec-50cb-b9fc-91683599c301
+		summarizeBy: sum
+		sourceColumn: times_ordered
+
+		annotation SummarizationSetBy = User
+
+	column unique_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4fa002b9-a84a-5dd9-b9ad-2ab2baef2f86
+		summarizeBy: sum
+		sourceColumn: unique_customers
+
+		annotation SummarizationSetBy = User
+
+	column reorder_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 09b23dd7-ccb3-51d6-ac5e-68654c029474
+		summarizeBy: none
+		sourceColumn: reorder_rate
+
+		annotation SummarizationSetBy = User
+
+	column repeat_customer_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 78bae2af-f265-5ffd-be5d-ce36974b92e9
+		summarizeBy: none
+		sourceColumn: repeat_customer_share
+
+		annotation SummarizationSetBy = User
+
+	column avg_add_to_cart_position
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5f80d597-8c1c-51ab-85c9-9d861b8f1913
+		summarizeBy: none
+		sourceColumn: avg_add_to_cart_position
+
+		annotation SummarizationSetBy = User
+
+	column is_habit_product
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cf3a61a-160a-5c61-b9e0-8104d7e65ebd
+		summarizeBy: none
+		sourceColumn: is_habit_product
+
+		annotation SummarizationSetBy = User
+
+	column volume_quartile
+		dataType: int64
+		formatString: 0
+		lineageTag: a081e7bf-40d1-5649-909f-30c4f6db83e7
+		summarizeBy: none
+		sourceColumn: volume_quartile
+
+		annotation SummarizationSetBy = User
+
+	column repeat_quartile
+		dataType: int64
+		formatString: 0
+		lineageTag: d7dc99f8-5eaa-5e43-b1f5-881f0035c351
+		summarizeBy: none
+		sourceColumn: repeat_quartile
+
+		annotation SummarizationSetBy = User
+
+	column overall_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc0d711a-f678-56a4-a45e-8a66d8e4f8ac
+		summarizeBy: none
+		sourceColumn: overall_rank
+
+		annotation SummarizationSetBy = User
+
+	column rank_in_department
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0512e4b2-5676-500e-a2fe-eeb1aa1386d0
+		summarizeBy: none
+		sourceColumn: rank_in_department
+
+		annotation SummarizationSetBy = User
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_products.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", Int64.Type}, {"product_name", type text}, {"aisle_id", Int64.Type}, {"aisle_label", type text}, {"department_id", Int64.Type}, {"department_label", type text}, {"is_missing_category", Int64.Type}, {"times_ordered", Int64.Type}, {"unique_customers", Int64.Type}, {"reorder_rate", type number}, {"repeat_customer_share", type number}, {"avg_add_to_cart_position", type number}, {"is_habit_product", Int64.Type}, {"volume_quartile", Int64.Type}, {"repeat_quartile", Int64.Type}, {"overall_rank", Int64.Type}, {"rank_in_department", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

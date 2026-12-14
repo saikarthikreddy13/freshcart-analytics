@@ -1,0 +1,125 @@
+table dim_day_hour
+	lineageTag: 4d68710e-a831-57fc-ae4a-0c93235b8268
+
+	column slot_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 020e46b9-0a88-5bad-988e-f594f96bf76d
+		summarizeBy: none
+		sourceColumn: slot_id
+
+		annotation SummarizationSetBy = User
+
+	column order_dow
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f275d542-aa3a-5597-8396-a770eaeed78f
+		summarizeBy: none
+		sourceColumn: order_dow
+
+		annotation SummarizationSetBy = User
+
+	column day_label
+		dataType: string
+		lineageTag: dc00bad1-b93d-5602-9e24-859048362116
+		summarizeBy: none
+		sourceColumn: day_label
+
+		annotation SummarizationSetBy = User
+
+	column order_hour_of_day
+		dataType: int64
+		formatString: 00
+		lineageTag: 3b2870a1-4c1b-5c5c-b01d-c7a30cbba9bf
+		summarizeBy: none
+		sourceColumn: order_hour_of_day
+
+		annotation SummarizationSetBy = User
+
+	column hour_label
+		dataType: string
+		lineageTag: 2ee7c7cf-dd11-5c64-b69e-024695c8e078
+		summarizeBy: none
+		sourceColumn: hour_label
+
+		annotation SummarizationSetBy = User
+
+	column time_of_day
+		dataType: string
+		lineageTag: 346f7d87-1265-5a0a-9d67-256b1314580b
+		summarizeBy: none
+		sourceColumn: time_of_day
+
+		annotation SummarizationSetBy = User
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 336fdfb6-ac5b-5788-90b2-b5a7c12d0f43
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = User
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ca79d7f2-1db1-5c40-b7d9-273e8dec7d15
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = User
+
+	column share_of_orders
+		dataType: double
+		formatString: 0.00%
+		isHidden
+		lineageTag: 5667b304-0c51-5c11-8817-81fb78876393
+		summarizeBy: none
+		sourceColumn: share_of_orders
+
+		annotation SummarizationSetBy = User
+
+	column slot_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0881d414-d1be-56f7-9cfd-d316d2dfb20f
+		summarizeBy: none
+		sourceColumn: slot_rank
+
+		annotation SummarizationSetBy = User
+
+	column is_peak
+		dataType: int64
+		formatString: 0
+		lineageTag: b9e3e2ca-cc95-5458-8c00-716afd791364
+		summarizeBy: none
+		sourceColumn: is_peak
+
+		annotation SummarizationSetBy = User
+
+	column cumulative_share_by_rank
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: c3e59abe-a43a-5173-98bf-c155695f88d2
+		summarizeBy: none
+		sourceColumn: cumulative_share_by_rank
+
+		annotation SummarizationSetBy = User
+
+	partition dim_day_hour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_day_hour.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"slot_id", Int64.Type}, {"order_dow", Int64.Type}, {"day_label", type text}, {"order_hour_of_day", Int64.Type}, {"hour_label", type text}, {"time_of_day", type text}, {"is_weekend", Int64.Type}, {"orders", Int64.Type}, {"share_of_orders", type number}, {"slot_rank", Int64.Type}, {"is_peak", Int64.Type}, {"cumulative_share_by_rank", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

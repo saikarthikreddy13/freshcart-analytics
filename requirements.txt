@@ -1,0 +1,13 @@
+# Pinned below the newest majors: Windows Smart App Control on this laptop blocks
+# the DLLs of brand-new wheels (seen with pandas 3.x), so we stay on proven versions.
+pandas>=2.2,<3
+numpy>=1.26,<3
+matplotlib>=3.8
+seaborn>=0.13
+scipy>=1.11
+sqlalchemy>=2.0,<2.1  # 2.1 ships Cython DLLs that Smart App Control blocks
+pymysql>=1.1
+python-dotenv>=1.0
+jupyter>=1.0
+pyarrow>=15
+tabulate>=0.9          # DataFrame.to_markdown for result files

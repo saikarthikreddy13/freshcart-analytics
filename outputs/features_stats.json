@@ -1,0 +1,26 @@
+{
+  "segment_thresholds": {
+    "orders_p50": 10.0,
+    "orders_p75": 20.0,
+    "gap_p25": 7.0,
+    "gap_p50": 13.0,
+    "gap_p75": 22.0,
+    "basket_p75": 13.0
+  },
+  "segment_customers": {
+    "Champions": 31041,
+    "Loyal Regulars": 45742,
+    "Stock-Up Shoppers": 25275,
+    "Occasional": 63920,
+    "At-Risk / Infrequent": 40231
+  },
+  "peak_cutoff_orders": 38542.4,
+  "peak_slots": 17,
+  "peak_share_of_orders": 0.24366849238348243,
+  "habit_volume_p75": 282.0,
+  "habit_repeat_p75": 0.3870967741935484,
+  "habit_products": 5446,
+  "pairs_total": 32111,
+  "pairs_trivial": 283,
+  "pairs_cross_department": 21129
+}

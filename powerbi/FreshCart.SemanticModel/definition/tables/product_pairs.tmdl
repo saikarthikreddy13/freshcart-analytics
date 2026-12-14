@@ -1,0 +1,134 @@
+table product_pairs
+	lineageTag: e1610e4f-ca83-5369-b64e-d16a0df8913b
+
+	column pair_type
+		dataType: string
+		lineageTag: 0b1051ed-97ac-5cfa-8c52-a217691f0525
+		summarizeBy: none
+		sourceColumn: pair_type
+
+		annotation SummarizationSetBy = User
+
+	column rank_in_type
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0669a342-3efb-52f8-aa81-61af2cf72523
+		summarizeBy: none
+		sourceColumn: rank_in_type
+
+		annotation SummarizationSetBy = User
+
+	column product_a
+		dataType: string
+		lineageTag: a6c0746b-9de0-55aa-957f-0a01244d088a
+		summarizeBy: none
+		sourceColumn: product_a
+
+		annotation SummarizationSetBy = User
+
+	column aisle_a
+		dataType: string
+		lineageTag: a066e0fc-1363-55b6-a686-302daf7a463b
+		summarizeBy: none
+		sourceColumn: aisle_a
+
+		annotation SummarizationSetBy = User
+
+	column department_a
+		dataType: string
+		lineageTag: 2917ecae-c477-5642-bfd1-1e78a77a98bd
+		summarizeBy: none
+		sourceColumn: department_a
+
+		annotation SummarizationSetBy = User
+
+	column product_b
+		dataType: string
+		lineageTag: f5083382-495f-5d6b-b40b-5b4e1ff01ecd
+		summarizeBy: none
+		sourceColumn: product_b
+
+		annotation SummarizationSetBy = User
+
+	column aisle_b
+		dataType: string
+		lineageTag: 7385a63f-2f25-5ba0-b930-470ad5614006
+		summarizeBy: none
+		sourceColumn: aisle_b
+
+		annotation SummarizationSetBy = User
+
+	column department_b
+		dataType: string
+		lineageTag: a275f64c-69f2-5235-b0ab-66bb8f54b0b1
+		summarizeBy: none
+		sourceColumn: department_b
+
+		annotation SummarizationSetBy = User
+
+	column orders_together
+		dataType: int64
+		formatString: #,0
+		lineageTag: c1045406-4c97-57b5-a7b7-d2a5ee69decd
+		summarizeBy: sum
+		sourceColumn: orders_together
+
+		annotation SummarizationSetBy = User
+
+	column support
+		dataType: double
+		formatString: 0.000%
+		lineageTag: 83eaca02-1e30-5f7a-9388-b3d7c07a13fe
+		summarizeBy: none
+		sourceColumn: support
+
+		annotation SummarizationSetBy = User
+
+	column confidence_a_to_b
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 04d2b5b0-c8e8-541d-8235-8737b08d7367
+		summarizeBy: none
+		sourceColumn: confidence_a_to_b
+
+		annotation SummarizationSetBy = User
+
+	column confidence_b_to_a
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c81ef95f-08ef-532f-a690-653f63d03143
+		summarizeBy: none
+		sourceColumn: confidence_b_to_a
+
+		annotation SummarizationSetBy = User
+
+	column lift
+		dataType: double
+		formatString: 0.0
+		lineageTag: 67449852-d81e-5f8e-8396-9ff799b3e1d0
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = User
+
+	column is_cross_department
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cfd58ec-ba9d-5742-9036-dbd56ce9a338
+		summarizeBy: none
+		sourceColumn: is_cross_department
+
+		annotation SummarizationSetBy = User
+
+	partition product_pairs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "product_pairs.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"pair_type", type text}, {"rank_in_type", Int64.Type}, {"product_a", type text}, {"aisle_a", type text}, {"department_a", type text}, {"product_b", type text}, {"aisle_b", type text}, {"department_b", type text}, {"orders_together", Int64.Type}, {"support", type number}, {"confidence_a_to_b", type number}, {"confidence_b_to_a", type number}, {"lift", type number}, {"is_cross_department", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

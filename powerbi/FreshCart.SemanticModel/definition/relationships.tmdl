@@ -1,0 +1,20 @@
+relationship cd01e97f-1d2f-577a-81de-1060f62d70f9
+	fromColumn: fact_segment_slot.segment
+	toColumn: dim_segment.segment
+
+relationship d65a32bb-a47e-5a77-af62-d6bf46343c98
+	fromColumn: fact_segment_slot.slot_id
+	toColumn: dim_day_hour.slot_id
+
+relationship 30c0b890-ebb9-5290-a33d-a0f409644326
+	fromColumn: fact_product_segment.segment
+	toColumn: dim_segment.segment
+
+relationship cbef04c9-fad8-54a1-aa56-85795347126f
+	fromColumn: fact_product_segment.product_id
+	toColumn: dim_products.product_id
+
+relationship ec2a2552-c235-51f0-8f6e-df6f0d836ecc
+	fromColumn: dim_customers.segment
+	toColumn: dim_segment.segment
+

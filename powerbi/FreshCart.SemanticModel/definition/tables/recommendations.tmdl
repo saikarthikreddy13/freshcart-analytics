@@ -1,0 +1,64 @@
+table recommendations
+	lineageTag: b3aa9530-2a8b-53ea-a5a4-c75e277c8857
+
+	column priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 61931e9d-c407-599e-94c6-88ed7f9ec3f7
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = User
+
+	column action
+		dataType: string
+		lineageTag: 3d4bf265-69df-5cff-bb9b-0f831ffdc40b
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = User
+
+	column evidence
+		dataType: string
+		lineageTag: ef4b2003-0787-50fc-b02a-787e9ec5f3c7
+		summarizeBy: none
+		sourceColumn: evidence
+
+		annotation SummarizationSetBy = User
+
+	column target
+		dataType: string
+		lineageTag: 66530474-ddf4-516f-a676-c62cec60b065
+		summarizeBy: none
+		sourceColumn: target
+
+		annotation SummarizationSetBy = User
+
+	column expected_impact
+		dataType: string
+		lineageTag: b1fdb6f1-aa7c-54e8-b4d7-1a5892753b53
+		summarizeBy: none
+		sourceColumn: expected_impact
+
+		annotation SummarizationSetBy = User
+
+	column kpi
+		dataType: string
+		lineageTag: 087824c5-b6eb-5c37-b8ab-0c2d929c83df
+		summarizeBy: none
+		sourceColumn: kpi
+
+		annotation SummarizationSetBy = User
+
+	partition recommendations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "recommendations.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"priority", Int64.Type}, {"action", type text}, {"evidence", type text}, {"target", type text}, {"expected_impact", type text}, {"kpi", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,132 @@
+table dim_customers
+	lineageTag: 7155ddbf-a19e-5a15-9cc4-97c5919ea5e0
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aa801a3e-6ff0-5914-b41d-3e86b9d7fda1
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		isHidden
+		lineageTag: da48d2b3-e86a-5488-b7cd-e69c99c041ba
+		summarizeBy: none
+		sourceColumn: segment
+		sortByColumn: segment_sort
+
+		annotation SummarizationSetBy = User
+
+	column segment_sort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8935cef0-bbde-542b-86ca-7a7716d65875
+		summarizeBy: none
+		sourceColumn: segment_sort
+
+		annotation SummarizationSetBy = User
+
+	column total_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: bcd4dc1e-63cd-5e13-8204-d7dee26f5241
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = User
+
+	column total_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 132858c8-476d-5c57-9ed4-8e472d3b0a76
+		summarizeBy: sum
+		sourceColumn: total_items
+
+		annotation SummarizationSetBy = User
+
+	column avg_basket_size
+		dataType: double
+		formatString: 0.0
+		lineageTag: 61279f36-1425-533a-ae2a-8c1ac4d825e8
+		summarizeBy: average
+		sourceColumn: avg_basket_size
+
+		annotation SummarizationSetBy = User
+
+	column median_days_between_orders
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8a5c9369-567b-5ff2-83e6-5df7a6d388e4
+		summarizeBy: average
+		sourceColumn: median_days_between_orders
+
+		annotation SummarizationSetBy = User
+
+	column avg_days_between_orders
+		dataType: double
+		formatString: 0.0
+		lineageTag: 83f92f27-50d4-5220-ad9d-136b9c58cc79
+		summarizeBy: average
+		sourceColumn: avg_days_between_orders
+
+		annotation SummarizationSetBy = User
+
+	column reorder_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 230b7712-62b7-5402-8449-2572e81a9f99
+		summarizeBy: average
+		sourceColumn: reorder_ratio
+
+		annotation SummarizationSetBy = User
+
+	column weekend_order_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 98c0eb99-fb43-5f2c-add0-6ba9bab29ea6
+		summarizeBy: average
+		sourceColumn: weekend_order_share
+
+		annotation SummarizationSetBy = User
+
+	column favourite_department
+		dataType: string
+		lineageTag: 02b57519-249a-5c67-90e3-e3049c978957
+		summarizeBy: none
+		sourceColumn: favourite_department
+
+		annotation SummarizationSetBy = User
+
+	column preferred_time_of_day
+		dataType: string
+		lineageTag: 738c61e1-dc09-505f-b598-f38e8f6d706e
+		summarizeBy: none
+		sourceColumn: preferred_time_of_day
+
+		annotation SummarizationSetBy = User
+
+	column order_decile
+		dataType: int64
+		formatString: 0
+		lineageTag: bfbc19be-fc65-5814-b0e1-db0eba6d3dfe
+		summarizeBy: none
+		sourceColumn: order_decile
+
+		annotation SummarizationSetBy = User
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customers.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"user_id", Int64.Type}, {"segment", type text}, {"segment_sort", Int64.Type}, {"total_orders", Int64.Type}, {"total_items", Int64.Type}, {"avg_basket_size", type number}, {"median_days_between_orders", type number}, {"avg_days_between_orders", type number}, {"reorder_ratio", type number}, {"weekend_order_share", type number}, {"favourite_department", type text}, {"preferred_time_of_day", type text}, {"order_decile", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

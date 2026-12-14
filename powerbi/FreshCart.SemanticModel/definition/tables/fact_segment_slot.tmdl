@@ -1,0 +1,104 @@
+table fact_segment_slot
+	lineageTag: 3d171340-ced5-5b05-adea-bb25098a07fa
+
+	column segment
+		dataType: string
+		isHidden
+		lineageTag: bba4260d-92f2-5b57-8423-9e2bfca59f09
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	column slot_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c0282247-9d5e-558f-b9fd-fb2df120592a
+		summarizeBy: none
+		sourceColumn: slot_id
+
+		annotation SummarizationSetBy = User
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 0dfd89d8-b754-50cc-a984-4d4468bc34c8
+		summarizeBy: sum
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = User
+
+	column items
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 037a0d31-dae6-5f6d-a41a-bfca7626c257
+		summarizeBy: sum
+		sourceColumn: items
+
+		annotation SummarizationSetBy = User
+
+	column reordered_items
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 85a233aa-6b83-5135-b567-d13c564f5ac9
+		summarizeBy: sum
+		sourceColumn: reordered_items
+
+		annotation SummarizationSetBy = User
+
+	column first_orders
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: bea6424b-1600-5a17-a323-5479ccacc9aa
+		summarizeBy: sum
+		sourceColumn: first_orders
+
+		annotation SummarizationSetBy = User
+
+	column gap_days_sum
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 80bf2ccb-99d1-540e-9b55-2fb8f9d63fcd
+		summarizeBy: sum
+		sourceColumn: gap_days_sum
+
+		annotation SummarizationSetBy = User
+
+	column gap_count
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b3ce9aa7-8535-5b16-a7a7-f508cf530b2d
+		summarizeBy: sum
+		sourceColumn: gap_count
+
+		annotation SummarizationSetBy = User
+
+	column capped_gaps
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 610648b1-18db-5ac5-8ac6-e41e46c5a75c
+		summarizeBy: sum
+		sourceColumn: capped_gaps
+
+		annotation SummarizationSetBy = User
+
+	partition fact_segment_slot = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_segment_slot.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"segment", type text}, {"slot_id", Int64.Type}, {"orders", Int64.Type}, {"items", Int64.Type}, {"reordered_items", Int64.Type}, {"first_orders", Int64.Type}, {"gap_days_sum", Int64.Type}, {"gap_count", Int64.Type}, {"capped_gaps", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

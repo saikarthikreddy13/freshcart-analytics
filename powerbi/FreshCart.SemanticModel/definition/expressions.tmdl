@@ -1,0 +1,5 @@
+/// Folder holding the CSV exports. Change it in Transform data > Manage parameters if the project moves.
+expression DataFolder = "C:\Users\karth\Desktop\freshcart-analytics\data\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 9d2ec46b-db2b-5677-a021-86e7ab948451
+
+	annotation PBI_ResultType = Text

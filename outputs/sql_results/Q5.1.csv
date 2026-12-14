@@ -1,0 +1,11 @@
+product_a,department_a,product_b,department_b,orders_together,lift,confidence_a_to_b,confidence_b_to_a
+Original Potato Chips,Snacks,French Onion Dip,Deli,566,129.3,0.137,0.16
+Hot Dog Buns,Bakery,Beef Franks,Meat Seafood,988,69.0,0.139,0.146
+Scoops! Tortilla Chips,Snacks,Salsa Con Queso Medium,Pantry,524,65.2,0.065,0.156
+Crunchy Oats 'n Honey Granola Bars,Snacks,Nutri Grain Bars Multi Pack,Breakfast,655,65.2,0.072,0.177
+Thick & Crispy Tortilla Chips,Snacks,Medium Salsa Roja,Deli,735,49.0,0.094,0.115
+Roasted Pine Nut Hummus,Deli,Organic Simply Naked Pita Chips,Snacks,1545,46.3,0.13,0.165
+Mixed Fruit Fruit Snacks,Snacks,Nutri Grain Bars Multi Pack,Breakfast,529,45.8,0.051,0.143
+Eggo Homestyle Waffles,Frozen,Original Syrup,Pantry,528,45.3,0.056,0.127
+Thin & Light Tortilla Chips,Snacks,Medium Salsa Roja,Deli,642,44.0,0.084,0.1
+Thick & Crispy Tortilla Chips,Snacks,Mild Salsa Roja,Deli,533,43.6,0.068,0.102

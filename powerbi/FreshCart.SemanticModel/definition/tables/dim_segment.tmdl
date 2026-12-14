@@ -1,0 +1,151 @@
+table dim_segment
+	lineageTag: 5a0990f7-d26a-5b7b-8a6b-f4865200bbcd
+
+	column segment
+		dataType: string
+		lineageTag: d0becb22-acbe-59cd-b272-4e9c33f19122
+		summarizeBy: none
+		sourceColumn: segment
+		sortByColumn: segment_sort
+
+		annotation SummarizationSetBy = User
+
+	column segment_sort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7b4cb01a-0749-58a4-aa53-45b78917e90e
+		summarizeBy: none
+		sourceColumn: segment_sort
+
+		annotation SummarizationSetBy = User
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42fb6396-01a2-5c65-a86b-61210771d5aa
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = User
+
+	column share_of_customers
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9b185258-7d25-5ec6-99d5-92917b5a2479
+		summarizeBy: none
+		sourceColumn: share_of_customers
+
+		annotation SummarizationSetBy = User
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 83ba5797-cd50-5333-a626-fc08aa32ef2c
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = User
+
+	column share_of_orders
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 56c3b24c-7265-5137-a978-b84e13ccd2a6
+		summarizeBy: none
+		sourceColumn: share_of_orders
+
+		annotation SummarizationSetBy = User
+
+	column items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8523e008-461e-592f-867b-cc11a7daa7b4
+		summarizeBy: none
+		sourceColumn: items
+
+		annotation SummarizationSetBy = User
+
+	column share_of_items
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 69c6a277-8362-5536-a101-801535a7abfe
+		summarizeBy: none
+		sourceColumn: share_of_items
+
+		annotation SummarizationSetBy = User
+
+	column orders_per_customer
+		dataType: double
+		formatString: 0.0
+		lineageTag: c35d5744-d1f7-59eb-9f23-e2619ad4d497
+		summarizeBy: none
+		sourceColumn: orders_per_customer
+
+		annotation SummarizationSetBy = User
+
+	column avg_basket_size
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7f444500-8838-5b4d-b9e5-28e963354a62
+		summarizeBy: none
+		sourceColumn: avg_basket_size
+
+		annotation SummarizationSetBy = User
+
+	column reorder_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 22fc48b0-2a58-5b8a-a00e-32fa471bbd7e
+		summarizeBy: none
+		sourceColumn: reorder_rate
+
+		annotation SummarizationSetBy = User
+
+	column reorder_rate_after_first
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0eccd055-ced1-5945-9195-854ada2432d9
+		summarizeBy: none
+		sourceColumn: reorder_rate_after_first
+
+		annotation SummarizationSetBy = User
+
+	column weekend_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 417f99b4-d41c-5c75-aa8b-088d4e9d9dcc
+		summarizeBy: none
+		sourceColumn: weekend_share
+
+		annotation SummarizationSetBy = User
+
+	column avg_median_gap_days
+		dataType: double
+		formatString: 0.0
+		lineageTag: dc28c587-d788-52d6-92cc-33b27f4e1832
+		summarizeBy: none
+		sourceColumn: avg_median_gap_days
+
+		annotation SummarizationSetBy = User
+
+	column avg_share_gaps_capped
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6a398c31-3637-5779-a225-a2583f11de7a
+		summarizeBy: none
+		sourceColumn: avg_share_gaps_capped
+
+		annotation SummarizationSetBy = User
+
+	partition dim_segment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "segment_summary.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"segment", type text}, {"segment_sort", Int64.Type}, {"customers", Int64.Type}, {"share_of_customers", type number}, {"orders", Int64.Type}, {"share_of_orders", type number}, {"items", Int64.Type}, {"share_of_items", type number}, {"orders_per_customer", type number}, {"avg_basket_size", type number}, {"reorder_rate", type number}, {"reorder_rate_after_first", type number}, {"weekend_share", type number}, {"avg_median_gap_days", type number}, {"avg_share_gaps_capped", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

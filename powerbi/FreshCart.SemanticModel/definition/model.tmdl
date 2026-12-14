@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_segment", "dim_day_hour", "fact_segment_slot", "dim_products", "fact_product_segment", "dim_customers", "product_pairs", "recommendations", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table _Measures
+ref table dim_segment
+ref table dim_day_hour
+ref table fact_segment_slot
+ref table dim_products
+ref table fact_product_segment
+ref table dim_customers
+ref table product_pairs
+ref table recommendations

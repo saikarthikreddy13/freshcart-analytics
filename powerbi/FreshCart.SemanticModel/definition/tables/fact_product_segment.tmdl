@@ -1,0 +1,54 @@
+table fact_product_segment
+	lineageTag: e8d2de5b-7830-5431-9523-3423a5540254
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a3530994-7eea-5981-9ef1-edde98e71be9
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		isHidden
+		lineageTag: 43011279-80e8-5da5-b9e1-5a6eb8a663e1
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	column items
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 15e23337-57a3-56d5-98bf-14f990e4a3ac
+		summarizeBy: sum
+		sourceColumn: items
+
+		annotation SummarizationSetBy = User
+
+	column reordered_items
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 5b7e964e-e3ce-5750-be3a-0fc4ff5930f0
+		summarizeBy: sum
+		sourceColumn: reordered_items
+
+		annotation SummarizationSetBy = User
+
+	partition fact_product_segment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_product_segment.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" so decimals with a dot parse the same on any Windows locale
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", Int64.Type}, {"segment", type text}, {"items", Int64.Type}, {"reordered_items", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
