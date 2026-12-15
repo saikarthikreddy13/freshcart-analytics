@@ -12,8 +12,8 @@ table dim_segment
 
 	column segment_sort
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 7b4cb01a-0749-58a4-aa53-45b78917e90e
 		summarizeBy: none
 		sourceColumn: segment_sort
@@ -149,3 +149,4 @@ table dim_segment
 				    Typed
 
 	annotation PBI_ResultType = Table
+

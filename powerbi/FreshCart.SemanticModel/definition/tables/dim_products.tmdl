@@ -3,8 +3,8 @@ table dim_products
 
 	column product_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 0b0ee8c5-fe2e-5e8e-ab22-3c92b07360c5
 		summarizeBy: none
 		sourceColumn: product_id
@@ -21,8 +21,8 @@ table dim_products
 
 	column aisle_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 80275425-0e02-57fa-825a-d1bbfc2dade7
 		summarizeBy: none
 		sourceColumn: aisle_id
@@ -39,8 +39,8 @@ table dim_products
 
 	column department_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 9deb3fac-3a5d-574c-ad47-1b2a94fcf5bf
 		summarizeBy: none
 		sourceColumn: department_id
@@ -166,3 +166,4 @@ table dim_products
 				    Typed
 
 	annotation PBI_ResultType = Table
+

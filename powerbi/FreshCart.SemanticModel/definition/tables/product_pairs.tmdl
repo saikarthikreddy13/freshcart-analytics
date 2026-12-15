@@ -132,3 +132,4 @@ table product_pairs
 				    Typed
 
 	annotation PBI_ResultType = Table
+

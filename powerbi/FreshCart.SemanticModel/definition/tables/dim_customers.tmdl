@@ -22,8 +22,8 @@ table dim_customers
 
 	column segment_sort
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 8935cef0-bbde-542b-86ca-7a7716d65875
 		summarizeBy: none
 		sourceColumn: segment_sort
@@ -130,3 +130,4 @@ table dim_customers
 				    Typed
 
 	annotation PBI_ResultType = Table
+

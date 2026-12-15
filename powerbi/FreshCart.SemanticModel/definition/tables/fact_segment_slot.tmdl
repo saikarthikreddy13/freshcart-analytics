@@ -12,8 +12,8 @@ table fact_segment_slot
 
 	column slot_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: c0282247-9d5e-558f-b9fd-fb2df120592a
 		summarizeBy: none
 		sourceColumn: slot_id
@@ -22,8 +22,8 @@ table fact_segment_slot
 
 	column orders
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 0dfd89d8-b754-50cc-a984-4d4468bc34c8
 		summarizeBy: sum
 		sourceColumn: orders
@@ -32,8 +32,8 @@ table fact_segment_slot
 
 	column items
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 037a0d31-dae6-5f6d-a41a-bfca7626c257
 		summarizeBy: sum
 		sourceColumn: items
@@ -42,8 +42,8 @@ table fact_segment_slot
 
 	column reordered_items
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 85a233aa-6b83-5135-b567-d13c564f5ac9
 		summarizeBy: sum
 		sourceColumn: reordered_items
@@ -52,8 +52,8 @@ table fact_segment_slot
 
 	column first_orders
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: bea6424b-1600-5a17-a323-5479ccacc9aa
 		summarizeBy: sum
 		sourceColumn: first_orders
@@ -62,8 +62,8 @@ table fact_segment_slot
 
 	column gap_days_sum
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 80bf2ccb-99d1-540e-9b55-2fb8f9d63fcd
 		summarizeBy: sum
 		sourceColumn: gap_days_sum
@@ -72,8 +72,8 @@ table fact_segment_slot
 
 	column gap_count
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: b3ce9aa7-8535-5b16-a7a7-f508cf530b2d
 		summarizeBy: sum
 		sourceColumn: gap_count
@@ -82,8 +82,8 @@ table fact_segment_slot
 
 	column capped_gaps
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 610648b1-18db-5ac5-8ac6-e41e46c5a75c
 		summarizeBy: sum
 		sourceColumn: capped_gaps
@@ -102,3 +102,4 @@ table fact_segment_slot
 				    Typed
 
 	annotation PBI_ResultType = Table
+

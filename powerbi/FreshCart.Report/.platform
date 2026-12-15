@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FreshCart"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a04648e0-4b14-41d5-a101-fcc8dcad3aea"
+  }
+}

@@ -3,8 +3,8 @@ table dim_day_hour
 
 	column slot_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 020e46b9-0a88-5bad-988e-f594f96bf76d
 		summarizeBy: none
 		sourceColumn: slot_id
@@ -13,8 +13,8 @@ table dim_day_hour
 
 	column order_dow
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: f275d542-aa3a-5597-8396-a770eaeed78f
 		summarizeBy: none
 		sourceColumn: order_dow
@@ -65,8 +65,8 @@ table dim_day_hour
 
 	column orders
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: ca79d7f2-1db1-5c40-b7d9-273e8dec7d15
 		summarizeBy: none
 		sourceColumn: orders
@@ -75,8 +75,8 @@ table dim_day_hour
 
 	column share_of_orders
 		dataType: double
-		formatString: 0.00%
 		isHidden
+		formatString: 0.00%
 		lineageTag: 5667b304-0c51-5c11-8817-81fb78876393
 		summarizeBy: none
 		sourceColumn: share_of_orders
@@ -103,8 +103,8 @@ table dim_day_hour
 
 	column cumulative_share_by_rank
 		dataType: double
-		formatString: 0.0%
 		isHidden
+		formatString: 0.0%
 		lineageTag: c3e59abe-a43a-5173-98bf-c155695f88d2
 		summarizeBy: none
 		sourceColumn: cumulative_share_by_rank
@@ -123,3 +123,4 @@ table dim_day_hour
 				    Typed
 
 	annotation PBI_ResultType = Table
+

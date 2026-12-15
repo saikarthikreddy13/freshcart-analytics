@@ -3,8 +3,8 @@ table fact_product_segment
 
 	column product_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: a3530994-7eea-5981-9ef1-edde98e71be9
 		summarizeBy: none
 		sourceColumn: product_id
@@ -22,8 +22,8 @@ table fact_product_segment
 
 	column items
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 15e23337-57a3-56d5-98bf-14f990e4a3ac
 		summarizeBy: sum
 		sourceColumn: items
@@ -32,8 +32,8 @@ table fact_product_segment
 
 	column reordered_items
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 5b7e964e-e3ce-5750-be3a-0fc4ff5930f0
 		summarizeBy: sum
 		sourceColumn: reordered_items
@@ -52,3 +52,4 @@ table fact_product_segment
 				    Typed
 
 	annotation PBI_ResultType = Table
+
