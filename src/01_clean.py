@@ -4,7 +4,7 @@ Run: .venv\\Scripts\\python src\\01_clean.py   (about 30-60 seconds on an 8 GB l
 
 Outputs
   data/clean/*.parquet           cleaned fact and dimension tables
-  data_quality_report.md         every check -> finding -> action -> reason
+  outputs/data_quality_report.md every check -> finding -> action -> reason
   outputs/clean_stats.json       every number used in the report (traceability)
 
 Memory strategy (the laptop has ~8 GB RAM):
@@ -609,7 +609,7 @@ report += ["", "## 2. Row reconciliation (raw → clean)", "",
            "", "## 4. Table profiles (raw data)", ""]
 for name, p in PROFILES.items():
     report += [md_profile(name, p), ""]
-(ROOT / "data_quality_report.md").write_text("\n".join(report), encoding="utf-8")
+(ROOT / "outputs" / "data_quality_report.md").write_text("\n".join(report), encoding="utf-8")
 
 log(f"Done. fact_orders={fmt(n_fo)}, fact_order_items={fmt(n_items_total)}, "
     f"customers={fmt(len(cust))}, products={fmt(len(products))}")

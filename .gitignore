@@ -14,3 +14,8 @@ data/powerbi/
 # Power BI local cache / user settings
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+# Reports the scripts write on every run (only the SQL results are kept in the repo)
+outputs/*
+!outputs/sql_analysis_results.md
+# Personal VS Code settings
+.vscode/

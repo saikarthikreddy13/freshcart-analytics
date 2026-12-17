@@ -1,4 +1,4 @@
-"""Shared helpers: project paths, dtypes and the MySQL engine.
+"""Shared helpers: project paths, dtypes, segments and the MySQL connection.
 
 Kept in one place so every script reads the data the same way and
 nobody re-types file paths or credentials handling.
@@ -38,23 +38,6 @@ ORDER_PRODUCT_DTYPES = {
 }
 PRODUCT_DTYPES = {"product_id": "int32", "product_name": "string",
                   "aisle_id": "int16", "department_id": "int8"}
-
-
-def count_csv_rows(path: Path, chunk_bytes: int = 1 << 24) -> int:
-    """Count data rows (lines minus header) by scanning raw bytes.
-
-    Reading bytes and counting newlines is far faster and lighter than parsing
-    the CSV with pandas, which matters for the 580 MB prior file.
-    """
-    lines = 0
-    last = b""
-    with open(path, "rb") as fh:
-        while chunk := fh.read(chunk_bytes):
-            lines += chunk.count(b"\n")
-            last = chunk
-    if last and not last.endswith(b"\n"):
-        lines += 1  # final line without a trailing newline still counts
-    return lines - 1  # remove the header line
 
 
 SEGMENT_ORDER = ["Champions", "Loyal Regulars", "Stock-Up Shoppers", "Occasional", "At-Risk / Infrequent"]
@@ -98,8 +81,7 @@ def assign_segments(cust):
 def get_connection(database: bool = True, local_infile: bool = False):
     """Plain PyMySQL connection from .env (credentials are never printed).
 
-    PyMySQL directly (not SQLAlchemy) is used for bulk loading because
-    LOAD DATA LOCAL INFILE needs the client-side local_infile flag.
+    LOAD DATA LOCAL INFILE (bulk loading) needs the client-side local_infile flag.
     """
     import pymysql
     from dotenv import load_dotenv
@@ -129,24 +111,3 @@ def split_sql(text: str) -> list:
         if body:
             stmts.append(chunk.strip().rstrip(";"))
     return stmts
-
-
-def get_engine():
-    """Create a SQLAlchemy engine from .env without ever printing secrets."""
-    from dotenv import load_dotenv
-    from sqlalchemy import create_engine
-    from sqlalchemy.engine import URL
-
-    load_dotenv(ROOT / ".env")
-    # URL.create escapes special characters in the password safely,
-    # which a hand-built f-string connection string would not.
-    url = URL.create(
-        "mysql+pymysql",
-        username=os.environ["MYSQL_USER"],
-        password=os.environ["MYSQL_PASSWORD"],
-        host=os.environ.get("MYSQL_HOST", "localhost"),
-        port=int(os.environ.get("MYSQL_PORT", 3306)),
-        database=os.environ.get("MYSQL_DB", "freshcart"),
-        query={"charset": "utf8mb4", "local_infile": "1"},
-    )
-    return create_engine(url, pool_pre_ping=True)

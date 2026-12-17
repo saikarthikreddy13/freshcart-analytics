@@ -1,7 +1,7 @@
 -- =============================================================================
 -- FreshCart: 20 business queries (MySQL 8.0), grouped by leadership question.
 -- Run all of them with:  .venv\Scripts\python src\04_run_analysis_sql.py
--- (full outputs are saved to outputs/sql_results/ and outputs/sql_analysis_results.md)
+-- (full outputs are saved to outputs/sql_analysis_results.md)
 -- Conventions: reorder rate = reordered items / all items. Days are 'Day 0'-'Day 6'
 -- (official mapping unpublished; Day 0 and Day 1 are assumed to be the weekend).
 -- days_since_prior_order is capped at 30, so 30 means "30 or more".
